@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function Footer() {
@@ -26,7 +25,7 @@ export default function Footer() {
           <a href="mailto:private@caelvornestates.com" className="mt-4 inline-flex items-center gap-2 text-platinum hover:text-white">
             private@caelvornestates.com <FiArrowUpRight />
           </a>
-          <p className="mt-8 text-xs uppercase tracking-[0.28em] text-ice/40">© 2026 Caelvorn Estates</p>
+          <p className="mt-8 text-xs uppercase tracking-[0.28em] text-ice/40">(c) 2026 Caelvorn Estates</p>
         </div>
       </div>
     </footer>

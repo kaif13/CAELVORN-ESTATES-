@@ -4,6 +4,7 @@ import PropertyShowcase from '../sections/PropertyShowcase';
 import Stats from '../sections/Stats';
 import FeaturedCarousel from '../sections/FeaturedCarousel';
 import Categories from '../sections/Categories';
+import MarketIntel from '../sections/MarketIntel';
 import WhyChooseUs from '../sections/WhyChooseUs';
 import LifestyleGallery from '../sections/LifestyleGallery';
 import Testimonials from '../sections/Testimonials';
@@ -22,6 +23,7 @@ export default function Home() {
         <PropertyShowcase />
         <Stats />
         <FeaturedCarousel />
+        <MarketIntel />
         <Categories />
         <WhyChooseUs />
         <LifestyleGallery />

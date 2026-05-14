@@ -6,10 +6,12 @@ import MouseGlow from './components/MouseGlow';
 import Navbar from './components/Navbar';
 import WhatsAppButton from './components/WhatsAppButton';
 import { useLenis } from './hooks/useLenis';
+import { useScrollToTop } from './hooks/useScrollToTop';
 import About from './pages/About';
 import Agents from './pages/Agents';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 import Properties from './pages/Properties';
 import PropertyDetails from './pages/PropertyDetails';
 
@@ -25,6 +27,7 @@ function AnimatedRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/agents" element={<Agents />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>
   );
@@ -32,6 +35,7 @@ function AnimatedRoutes() {
 
 export default function App() {
   useLenis();
+  useScrollToTop();
 
   return (
     <>

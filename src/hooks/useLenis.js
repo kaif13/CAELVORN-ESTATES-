@@ -9,6 +9,8 @@ export function useLenis() {
       wheelMultiplier: 0.9,
     });
 
+    window.lenis = lenis;
+
     let frameId;
     const raf = (time) => {
       lenis.raf(time);
@@ -19,6 +21,7 @@ export function useLenis() {
 
     return () => {
       cancelAnimationFrame(frameId);
+      delete window.lenis;
       lenis.destroy();
     };
   }, []);
