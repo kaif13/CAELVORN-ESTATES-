@@ -1,12 +1,22 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect } from 'react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function useGsapReveal(selector = '.gsap-reveal') {
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    let ctx;
+    let cancelled = false;
+
+    const reveal = async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+
+      if (cancelled) {
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+      ctx = gsap.context(() => {
       gsap.utils.toArray(selector).forEach((element) => {
         gsap.fromTo(
           element,
@@ -23,8 +33,14 @@ export function useGsapReveal(selector = '.gsap-reveal') {
           },
         );
       });
-    });
+      });
+    };
 
-    return () => ctx.revert();
+    reveal();
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, [selector]);
 }

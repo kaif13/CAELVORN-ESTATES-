@@ -1,8 +1,9 @@
+import { lazy, Suspense } from 'react';
+import LazyMount from '../components/LazyMount';
 import PageShell from '../components/PageShell';
 import Hero from '../sections/Hero';
 import PropertyShowcase from '../sections/PropertyShowcase';
 import Stats from '../sections/Stats';
-import FeaturedCarousel from '../sections/FeaturedCarousel';
 import Categories from '../sections/Categories';
 import MarketIntel from '../sections/MarketIntel';
 import WhyChooseUs from '../sections/WhyChooseUs';
@@ -13,6 +14,8 @@ import MortgageCalculator from '../sections/MortgageCalculator';
 import CTA from '../sections/CTA';
 import { useGsapReveal } from '../hooks/useGsapReveal';
 
+const FeaturedCarousel = lazy(() => import('../sections/FeaturedCarousel'));
+
 export default function Home() {
   useGsapReveal();
 
@@ -22,7 +25,11 @@ export default function Home() {
       <div className="snap-y snap-mandatory">
         <PropertyShowcase />
         <Stats />
-        <FeaturedCarousel />
+        <LazyMount className="min-h-[42rem]">
+          <Suspense fallback={null}>
+            <FeaturedCarousel />
+          </Suspense>
+        </LazyMount>
         <MarketIntel />
         <Categories />
         <WhyChooseUs />

@@ -1,28 +1,43 @@
-import Lenis from 'lenis';
 import { useEffect } from 'react';
 
 export function useLenis() {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-    });
-
-    window.lenis = lenis;
-
+    let lenis;
     let frameId;
-    const raf = (time) => {
-      lenis.raf(time);
+    let cancelled = false;
+
+    const start = async () => {
+      const { default: Lenis } = await import('lenis');
+
+      if (cancelled) {
+        return;
+      }
+
+      lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+      });
+
+      window.lenis = lenis;
+
+      const raf = (time) => {
+        lenis.raf(time);
+        frameId = requestAnimationFrame(raf);
+      };
+
       frameId = requestAnimationFrame(raf);
     };
 
-    frameId = requestAnimationFrame(raf);
+    start();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      cancelled = true;
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+      }
       delete window.lenis;
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 }

@@ -1,9 +1,17 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiArrowUpRight, FiSearch } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { fadeUp, staggerContainer } from '../animations/variants';
 
 export default function Hero() {
+  const [loadVideo, setLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoadVideo(true), 1600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <section className="relative min-h-screen overflow-hidden px-5 pt-32 sm:px-8">
       <video
@@ -12,9 +20,12 @@ export default function Hero() {
         muted
         loop
         playsInline
-        poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85"
+        preload="none"
+        poster="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=75"
       >
-        <source src="https://videos.pexels.com/video-files/3121459/3121459-uhd_2560_1440_24fps.mp4" type="video/mp4" />
+        {loadVideo && (
+          <source src="https://videos.pexels.com/video-files/3121459/3121459-uhd_2560_1440_24fps.mp4" type="video/mp4" />
+        )}
       </video>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,24,0.96),rgba(5,10,24,0.55),rgba(5,10,24,0.92))]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-midnight to-transparent" />
