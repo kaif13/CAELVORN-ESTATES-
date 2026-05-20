@@ -132,7 +132,7 @@ export const properties = [
     status: 'Available',
     featured: false,
     hero:
-      'https://images.unsplash.com/photo-1600566752229-250ed79470d6?auto=format&fit=crop&w=1800&q=85',
+      'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1800&q=85',
     gallery: [
       'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=85',
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85',
